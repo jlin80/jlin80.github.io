@@ -287,10 +287,10 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline
 }
 .sec-head::before { content:'>'; color:var(--primary); text-shadow:var(--glow-p); }
 .sec-head > span {
-  display:inline-block; clip-path:inset(0 100% 0 0);
+  display:inline-block; padding:6px 4px 6px 0; line-height:1.4; clip-path:inset(-12px 100% -12px -12px);
   transition:clip-path .7s steps(18) .1s;
 }
-.in .sec-head > span, .sec-head.in > span { clip-path:inset(0 0 0 0); }
+.in .sec-head > span, .sec-head.in > span { clip-path:inset(-12px -12px -12px -12px); }
 .sec-head::after {
   content:''; flex:1; height:1px; margin-left:10px;
   background:linear-gradient(to right, var(--accent), transparent); opacity:.45;
