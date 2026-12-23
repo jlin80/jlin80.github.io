@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jin Heng Lin Huang // Network Operations Specialist</title>
   <meta name="description" content="Network Operations Specialist — Linux hosting, DNS, email delivery, Proxmox homelab and full-stack SaaS. Portfolio of Jin Heng Lin Huang." />
+  <meta property="og:title" content="Jin Heng Lin Huang // Network Operations Specialist" />
+  <meta property="og:description" content="Linux hosting, DNS, email delivery, a Proxmox homelab and two SaaS products in production." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jlin80.github.io/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script>
+    document.documentElement.classList.add('js');
     try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
   </script>
 </head>
@@ -30,8 +35,9 @@
     <li><a href="#skills"     data-i18n="nav.skills">SKILLS</a></li>
     <li><a href="#education"  data-i18n="nav.edu">EDU</a></li>
     <li><a href="#contact"    data-i18n="nav.contact">CONTACT</a></li>
+    <li class="nav-ind" id="nav-ind" aria-hidden="true"></li>
   </ul>
-  <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">☰ MENU</button>
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">☰ MENU</button>
   <div class="nav-right">
     <span class="nav-clock" id="clock">00:00:00</span>
     <button id="lang-btn" aria-label="Switch language">EN / ES</button>
@@ -47,35 +53,61 @@
     <div class="crn bl"></div><div class="crn br"></div>
   </div>
   <div class="hero-inner">
-    <div class="boot" aria-hidden="true">
-      <div class="boot-line" style="--i:0"><span data-i18n="boot.1">loading user profile</span> <b>[ OK ]</b></div>
-      <div class="boot-line" style="--i:1"><span data-i18n="boot.2">mounting homelab cluster</span> <b>[ OK ]</b></div>
-      <div class="boot-line" style="--i:2"><span data-i18n="boot.3">starting portfolio.service</span> <b>[ OK ]</b></div>
+    <div class="hero-copy">
+      <div class="boot" aria-hidden="true">
+        <div class="boot-line" style="--i:0"><span data-i18n="boot.1">loading user profile</span> <b>[ OK ]</b></div>
+        <div class="boot-line" style="--i:1"><span data-i18n="boot.2">mounting homelab cluster</span> <b>[ OK ]</b></div>
+        <div class="boot-line" style="--i:2"><span data-i18n="boot.3">starting portfolio.service</span> <b>[ OK ]</b></div>
+      </div>
+      <h1 class="hero-name glitch" id="hero-name" aria-label="Jin Heng Lin Huang" data-text="JIN HENG&#10;LIN HUANG">JIN HENG
+LIN HUANG</h1>
+      <div class="hero-sub"><span id="typer"></span><span class="blink"></span></div>
+      <div class="hero-actions">
+        <a class="cta" href="#projects" data-i18n="hero.proj">View projects</a>
+        <a class="cta cta-ghost" href="#contact" data-i18n="hero.contact">Get in touch</a>
+      </div>
+      <div class="hero-flags">
+        <a class="flag" href="mailto:jin.lin.h18@gmail.com">email</a>
+        <a class="flag" href="https://linkedin.com/in/jin-lin-ec21" target="_blank" rel="noopener">linkedin</a>
+        <a class="flag" href="https://github.com/jlin80" target="_blank" rel="noopener">github</a>
+        <span class="flag nolink">loc=San_José,CR</span>
+      </div>
     </div>
-    <h1 class="hero-name glitch" id="hero-name" data-text="JIN HENG LIN HUANG">JIN HENG LIN HUANG</h1>
-    <div class="hero-sub"><span id="typer"></span><span class="blink"></span></div>
+
+    <div class="term hero-term spot">
+      <div class="term-bar">
+        <div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div>
+        <div class="term-title">jin@homelab — status.sh</div>
+      </div>
+      <div class="term-body" id="session">
+        <div class="s-cmd" data-cmd="pvecm status">pvecm status</div>
+        <div class="s-out" data-i18n="ses.cluster">cluster homelab · 2 nodes · quorate</div>
+        <div class="s-cmd" data-cmd="pct list">pct list</div>
+        <div class="s-out" data-i18n="ses.ct">8 containers running</div>
+        <div class="s-cmd" data-cmd="hermes profile list">hermes profile list</div>
+        <div class="s-out" data-i18n="ses.agents">10 agent profiles online</div>
+        <div class="s-cmd" data-cmd="ls ~/prod">ls ~/prod</div>
+        <div class="s-out"><a href="https://nexkardex.com" target="_blank" rel="noopener">nexkardex.com</a>&nbsp;&nbsp;<a href="https://tapgocr.com" target="_blank" rel="noopener">tapgocr.com</a></div>
+        <div class="s-note" data-i18n="ses.note"># snapshot: December 2026</div>
+      </div>
+    </div>
 
     <div class="stats">
-      <div class="stat"><div class="stat-n"><span data-count="3">0</span></div><div class="stat-l" data-i18n="stat.nodes">node Proxmox<br>cluster</div></div>
-      <div class="stat"><div class="stat-n"><span data-count="10">0</span></div><div class="stat-l" data-i18n="stat.agents">AI agents with<br>automated jobs</div></div>
-    </div>
-
-    <div class="hero-flags">
-      <a class="flag" href="mailto:jin.lin.h18@gmail.com">email</a>
-      <a class="flag" href="https://linkedin.com/in/jin-lin-ec21" target="_blank" rel="noopener">linkedin</a>
-      <a class="flag" href="https://github.com/jlin80" target="_blank" rel="noopener">github</a>
-      <span class="flag nolink">loc=San_José,CR</span>
+      <div class="stat"><div class="stat-n"><span data-count="2">2</span></div><div class="stat-l" data-i18n="stat.nodes">Proxmox<br>cluster nodes</div></div>
+      <div class="stat"><div class="stat-n"><span data-count="8">8</span></div><div class="stat-l" data-i18n="stat.ct">LXC containers<br>running</div></div>
+      <div class="stat"><div class="stat-n"><span data-count="10">10</span></div><div class="stat-l" data-i18n="stat.agents">AI agent<br>profiles</div></div>
+      <div class="stat"><div class="stat-n"><span data-count="2">2</span></div><div class="stat-l" data-i18n="stat.saas">SaaS products<br>in production</div></div>
     </div>
   </div>
   <a class="scroll-hint" href="#about" data-i18n="hero.scroll">▼ SCROLL ▼</a>
 </section>
 
-<div class="divA" aria-hidden="true"><span>════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════</span></div>
+<div class="wire" aria-hidden="true"><i></i></div>
 
 <!-- ABOUT -->
 <div id="about">
   <div class="wrap">
-    <div class="reveal"><div class="sec-head"><span data-i18n="sec.about">ABOUT_ME.TXT</span></div></div>
+    <div class="reveal"><h2 class="sec-head"><span data-i18n="sec.about">ABOUT_ME.TXT</span></h2></div>
     <div class="reveal term spot">
       <div class="term-bar">
         <div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div>
@@ -92,13 +124,13 @@
   </div>
 </div>
 
-<div class="divA" aria-hidden="true"><span>░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░</span></div>
+<div class="wire" aria-hidden="true"><i></i></div>
 
 <!-- EXPERIENCE -->
 <div id="experience">
   <div class="wrap">
-    <div class="reveal"><div class="sec-head"><span data-i18n="sec.exp">EXPERIENCE.LOG</span></div></div>
-    <div class="timeline reveal">
+    <div class="reveal"><h2 class="sec-head"><span data-i18n="sec.exp">EXPERIENCE.LOG</span></h2></div>
+    <div class="timeline reveal"><span class="tl-fill" id="tl-fill" aria-hidden="true"></span>
 
       <div class="tl-entry spot">
         <div class="tl-ts">[2026-03 → PRESENT] <span class="badge badge-on" data-i18n="badge.active">● ACTIVE</span></div>
@@ -126,102 +158,130 @@
   </div>
 </div>
 
-<div class="divA" aria-hidden="true"><span>════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════</span></div>
+<div class="wire" aria-hidden="true"><i></i></div>
 
 <!-- PROJECTS -->
 <div id="projects">
   <div class="wrap">
-    <div class="reveal"><div class="sec-head"><span data-i18n="sec.proj">PROJECTS.SH</span></div></div>
+    <div class="reveal"><h2 class="sec-head"><span data-i18n="sec.proj">PROJECTS.SH</span></h2></div>
 
-    <div class="reveal term spot">
+    <article class="reveal term spot">
       <div class="term-bar">
         <div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div>
-        <div class="term-title">nexkardex@prod — pilot — ~/nexkardex-app</div>
+        <div class="term-title">nexkardex@prod — ~/nexkardex-app</div>
       </div>
       <div class="term-body">
         <div class="tp" data-i18n="proj.cmd">cat README.md</div>
-        <div class="proj-title" data-i18n="nk.title">NexKardex — Multi-tenant Business Workflow SaaS</div>
+        <h3 class="proj-title" data-i18n="nk.title">NexKardex — Multi-tenant Business Workflow SaaS</h3>
         <div class="proj-meta">
-          <span class="pbadge pbadge-g" data-i18n="badge.pilot">● PILOT READY</span>
-          <span class="pbadge pbadge-a">SaaS</span>
+          <span class="pbadge pbadge-g" data-i18n="badge.live">● IN PRODUCTION</span>
+          <span class="pbadge pbadge-a" data-i18n="badge.pilot">SUITE IN PILOT</span>
           <span class="pdate">Nov 2026 → present</span>
           <a class="pdate plink" href="https://github.com/jlin80/NexKardex" target="_blank" rel="noopener">github.com/jlin80/NexKardex ↗</a>
           <a class="pdate plink" href="https://nexkardex.com" target="_blank" rel="noopener">nexkardex.com ↗</a>
         </div>
+        <ol class="flow" data-live aria-label="NexKardex workflow" style="--n:6">
+          <li style="--i:0"><span data-i18n="nkf.1">client</span></li>
+          <li style="--i:1"><span data-i18n="nkf.2">quote</span></li>
+          <li style="--i:2"><span data-i18n="nkf.3">approval</span></li>
+          <li style="--i:3"><span data-i18n="nkf.4">project</span></li>
+          <li style="--i:4"><span data-i18n="nkf.5">work order</span></li>
+          <li style="--i:5"><span data-i18n="nkf.6">profit</span></li>
+        </ol>
         <ul class="proj-list" data-stagger>
-          <li data-i18n="nk.b1">Multi-tenant SaaS to create documents, run no-code calculations and connect them in one workflow: client → quote → public approval → project → work order → profitability reports.</li>
-          <li data-i18n="nk.b2">Tenant isolation on every route (cross-company IDs behave as 404), owner/admin/editor/viewer roles and plan limits enforced in the backend; plans, prices and limits stored as data, not code.</li>
-          <li data-i18n="nk.b3">Secure auth: Argon2id, rotating refresh tokens in HttpOnly cookies with CSRF, TOTP MFA, strict CSP/HSTS, rate limiting, idle-session timeout and signed idempotent billing webhooks (Paddle sandbox verified end to end).</li>
-          <li data-i18n="nk.b4">Deterministic Decimal calculation engine without eval, PDF/Word export, CSV import, bilingual EN/ES app with 100% translated templates, light/dark themes and Lighthouse mobile 90+.</li>
-          <li data-i18n="nk.b5">Production on shared hosting (Passenger, cron, Cloudflare DNS, Let's Encrypt, SPF/DKIM/DMARC): daily backups with a proven real restore, deploys with automatic rollback, 5-minute internal and external monitoring and Discord alerting.</li>
+          <li data-i18n="nk.b1">Create documents, run no-code calculations and carry them through one workflow, from client to profitability report.</li>
+          <li data-i18n="nk.b2">Chatbot plans (Starter, Business, Pro) published with live Paddle checkout; web chat and a WhatsApp assistant answered by AI agents, with every web reply re-validated on the server.</li>
+          <li data-i18n="nk.b3">Tenant isolation on every route, role and plan limits enforced in the backend, Argon2id, rotating HttpOnly refresh tokens with CSRF, strict CSP/HSTS, rate limiting and signed idempotent billing webhooks.</li>
+          <li data-i18n="nk.b4">Deterministic Decimal calculation engine without eval, PDF/Word export, bilingual EN/ES, and an admin panel with two-step verification and an append-only audit log.</li>
+          <li data-i18n="nk.b5">CI-gated deploys to production with rollback, daily backups with a tested real restore, internal and external monitoring every 5 minutes and Discord alerts.</li>
         </ul>
         <div class="svc-tags" data-stagger>
-          <span class="svc">Python</span><span class="svc">FastAPI</span><span class="svc">SQLAlchemy</span><span class="svc">Alembic</span><span class="svc">React 19</span><span class="svc">TypeScript</span><span class="svc">Vite</span><span class="svc">Tailwind</span><span class="svc">SQLite</span><span class="svc">PostgreSQL</span><span class="svc">Paddle</span>
+          <span class="svc">Python</span><span class="svc">FastAPI</span><span class="svc">SQLAlchemy</span><span class="svc">Alembic</span><span class="svc">React 19</span><span class="svc">TypeScript</span><span class="svc">Vite</span><span class="svc">Tailwind</span><span class="svc">SQLite</span><span class="svc">PostgreSQL</span><span class="svc">Paddle</span><span class="svc">Playwright</span>
         </div>
       </div>
-    </div>
+    </article>
 
-    <div class="reveal term spot" style="margin-top:24px;">
+    <article class="reveal term spot">
       <div class="term-bar">
         <div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div>
-        <div class="term-title">tapgocr@prod — deploy — /home/tapgocr</div>
+        <div class="term-title">tapgocr@prod — app.tapgocr.com</div>
       </div>
       <div class="term-body">
         <div class="tp" data-i18n="proj.cmd">cat README.md</div>
-        <div class="proj-title" data-i18n="proj2.title">TapGoCR — SaaS NFC &amp; QR Platform</div>
+        <h3 class="proj-title" data-i18n="proj2.title">TapGoCR — NFC &amp; QR SaaS Platform</h3>
         <div class="proj-meta">
           <span class="pbadge pbadge-g" data-i18n="badge.live">● IN PRODUCTION</span>
           <span class="pbadge pbadge-a">SaaS</span>
           <span class="pdate">Jun 2026 → present</span>
+          <a class="pdate plink" href="https://tapgocr.com" target="_blank" rel="noopener">tapgocr.com ↗</a>
         </div>
+        <ol class="flow" data-live aria-label="How a TapGoCR plate works" style="--n:4">
+          <li style="--i:0"><span data-i18n="tgf.1">NFC / QR tap</span></li>
+          <li style="--i:1"><span data-i18n="tgf.2">dynamic URL</span></li>
+          <li style="--i:2"><span data-i18n="tgf.3">business page</span></li>
+          <li style="--i:3"><span data-i18n="tgf.4">analytics</span></li>
+        </ol>
         <ul class="proj-list" data-stagger>
-          <li data-i18n="proj2.b1">Multi-tenant SaaS in production connecting NFC and QR tags to dynamic business landing pages, customer-managed links and usage analytics.</li>
-          <li data-i18n="proj2.b2">Internal API that lets a team of AI agents (management, sales, operations, web studio) run lead follow-up, quotes, orders and email triage — with scoped per-agent keys, rate limiting, idempotent task intake and an owner-approval gate on anything involving money, customers or publishing.</li>
-          <li data-i18n="proj2.b3">Owner back office with batch-approval queue, quote-to-order tracking with required evidence at each stage, and agent health monitoring that alerts via Discord.</li>
-          <li data-i18n="proj2.b4">Abuse protection with spam scoring and quarantine, Cloudflare Turnstile and a retention policy for stored emails.</li>
-          <li data-i18n="proj2.b5">Rollback-safe queued deploys, schema migrations and automated backups with daily restore verification.</li>
+          <li data-i18n="proj2.b1">Each physical plate stores a single URL; the business changes its menu, links, photos and colors without reprogramming anything.</li>
+          <li data-i18n="proj2.b2">Loyalty module with stamp or points cards, coupons and referrals, plus scan and click analytics.</li>
+          <li data-i18n="proj2.b3">Self-service sign-up, a client panel and a root console for orders, quotes, plans and domains; bilingual site and panels.</li>
+          <li data-i18n="proj2.b4">Three AI agents (manager, operator, messenger) work through an internal API with one scoped key each; the owner approves what reaches customers, except server-filtered automatic notices and replies.</li>
+          <li data-i18n="proj2.b5">Every push is audited, linted, type-checked and tested before deploy; daily backups with automated checks and Discord alerts.</li>
         </ul>
         <div class="svc-tags" data-stagger>
-          <span class="svc">Next.js</span><span class="svc">React</span><span class="svc">TypeScript</span><span class="svc">Tailwind</span><span class="svc">Prisma</span><span class="svc">Auth.js</span><span class="svc">MariaDB</span>
+          <span class="svc">Next.js 16</span><span class="svc">React 19</span><span class="svc">TypeScript</span><span class="svc">Tailwind 4</span><span class="svc">Prisma 7</span><span class="svc">MariaDB</span><span class="svc">Auth.js</span><span class="svc">Cloudflare</span><span class="svc">cPanel</span>
         </div>
       </div>
-    </div>
+    </article>
 
-    <div class="reveal term spot" style="margin-top:24px;">
+    <article class="reveal term spot">
       <div class="term-bar">
         <div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div>
-        <div class="term-title">homelab@proxmox — root — /etc/homelab</div>
+        <div class="term-title">homelab@proxmox — root — /etc/pve</div>
       </div>
       <div class="term-body">
         <div class="tp" data-i18n="proj.cmd">cat README.md</div>
-        <div class="proj-title" data-i18n="proj.title">Homelab — Infrastructure &amp; Systems Lab</div>
+        <h3 class="proj-title" data-i18n="proj.title">Homelab — Infrastructure &amp; Systems Lab</h3>
         <div class="proj-meta">
           <span class="pbadge pbadge-g" data-i18n="badge.active">● ACTIVE</span>
           <span class="pbadge pbadge-a" data-i18n="proj.type">SELF-HOSTED</span>
           <span class="pdate">Jan 2026 → present</span>
           <a class="pdate plink" href="https://github.com/jlin80/homelab" target="_blank" rel="noopener">github.com/jlin80/homelab ↗</a>
         </div>
+        <div class="topo" data-live>
+          <div class="node">
+            <div class="node-hd"><span class="led"></span><b>pve</b><span data-i18n="topo.core">network + apps</span></div>
+            <ul class="cts"><li style="--i:0">pi-hole</li><li style="--i:1">vaultwarden</li><li style="--i:2">k3s</li><li style="--i:3">aiko-finance</li><li style="--i:4">studiohq</li><li style="--i:5">mediacr</li><li style="--i:6">lubelogger</li></ul>
+          </div>
+          <div class="link" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="node">
+            <div class="node-hd"><span class="led"></span><b>pve2</b><span data-i18n="topo.ai">AI workloads</span></div>
+            <ul class="cts"><li style="--i:7">hermes</li></ul>
+            <div class="agents" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div>
+            <div class="node-ft" data-i18n="topo.agents">10 agent profiles</div>
+          </div>
+        </div>
         <ul class="proj-list" data-stagger>
-          <li data-i18n="hl.b1">3-node Proxmox VE cluster on HP t610 thin clients and Debian Linux for hands-on virtualization, networking and storage.</li>
-          <li data-i18n="hl.b2">LXC services: Pi-hole (DNS), Vaultwarden, Forgejo (git), MediaMTX (RTSP) and MariaDB.</li>
-          <li data-i18n="hl.b3">Hermes: self-hosted multi-agent AI platform with six profiles (NOC, monitoring, development, research, job search, trading analysis) orchestrated via Telegram.</li>
-          <li data-i18n="hl.b4">ZFS pool + NFS backup target with automated nightly vzdump snapshots and retention policies.</li>
-          <li data-i18n="hl.b5">Tailscale mesh with exit node for secure remote administration; GitHub Actions for deployment automation.</li>
+          <li data-i18n="hl.b1">2-node Proxmox VE 9 cluster on Debian running 8 LXC containers for networking, apps and AI workloads.</li>
+          <li data-i18n="hl.b2">Core services: Pi-hole for network-wide DNS and DHCP, Vaultwarden behind Caddy, a single-node k3s and LubeLogger.</li>
+          <li data-i18n="hl.b3">Self-hosted apps: AIKO Finance, StudioHQ (the private control center for my products) and the MediaCR site.</li>
+          <li data-i18n="hl.b4">Hermes: multi-agent AI platform with 10 profiles running operations, support, finance and job-search routines, orchestrated via Telegram with human approval for sensitive actions.</li>
+          <li data-i18n="hl.b5">Tailscale for remote administration with an exit node; Cloudflare Tunnel publishes only what must be public.</li>
         </ul>
         <div class="svc-tags" data-stagger>
-          <span class="svc">Proxmox VE</span><span class="svc">LXC</span><span class="svc">ZFS</span><span class="svc">NFS</span><span class="svc">k3s</span><span class="svc">Docker</span><span class="svc">Tailscale</span><span class="svc">GitHub Actions</span>
+          <span class="svc">Proxmox VE 9</span><span class="svc">LXC</span><span class="svc">Debian</span><span class="svc">k3s</span><span class="svc">Docker</span><span class="svc">Pi-hole</span><span class="svc">Caddy</span><span class="svc">Tailscale</span><span class="svc">Cloudflare Tunnel</span><span class="svc">PostgreSQL</span>
         </div>
       </div>
-    </div>
+    </article>
   </div>
 </div>
 
-<div class="divA" aria-hidden="true"><span>░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░░░▒▒▓▓██▓▓▒▒░░</span></div>
+<div class="wire" aria-hidden="true"><i></i></div>
 
 <!-- SKILLS -->
 <div id="skills">
   <div class="wrap">
-    <div class="reveal"><div class="sec-head"><span data-i18n="sec.skills">SKILLS.INI</span></div></div>
+    <div class="reveal"><h2 class="sec-head"><span data-i18n="sec.skills">SKILLS.INI</span></h2></div>
     <div class="sk-grid" data-stagger>
       <div class="sk-cat spot">
         <div class="sk-cat-nm" data-i18n="sk.infra">LINUX_&_INFRASTRUCTURE</div>
@@ -229,7 +289,7 @@
       </div>
       <div class="sk-cat spot">
         <div class="sk-cat-nm" data-i18n="sk.net">NETWORKING_&_HOSTING</div>
-        <div class="tags"><span class="tag tag-a">TCP/IP</span><span class="tag tag-a">DNS</span><span class="tag">DHCP</span><span class="tag tag-a">SSL/TLS</span><span class="tag tag-a">cPanel</span><span class="tag tag-a">Exim</span><span class="tag">Dovecot</span><span class="tag tag-a">BitNinja</span></div>
+        <div class="tags"><span class="tag tag-a">TCP/IP</span><span class="tag tag-a">DNS</span><span class="tag">DHCP</span><span class="tag tag-a">SSL/TLS</span><span class="tag tag-a">cPanel</span><span class="tag tag-a">Exim</span><span class="tag">Dovecot</span><span class="tag tag-a">BitNinja</span><span class="tag">Cloudflare</span></div>
       </div>
       <div class="sk-cat spot">
         <div class="sk-cat-nm" data-i18n="sk.store">STORAGE_&_BACKUP</div>
@@ -241,7 +301,7 @@
       </div>
       <div class="sk-cat spot">
         <div class="sk-cat-nm" data-i18n="sk.dev">DEVELOPMENT_&_AUTOMATION</div>
-        <div class="tags"><span class="tag tag-c">TypeScript</span><span class="tag tag-c">React / Next.js</span><span class="tag tag-c">Python / FastAPI</span><span class="tag tag-c">Bash</span><span class="tag">Git</span><span class="tag tag-a">GitHub Actions</span><span class="tag" data-i18n="tag.ai">AI-assisted development</span><span class="tag" data-i18n="tag.test">Functional testing</span></div>
+        <div class="tags"><span class="tag tag-c">TypeScript</span><span class="tag tag-c">React / Next.js</span><span class="tag tag-c">Python / FastAPI</span><span class="tag tag-c">Bash</span><span class="tag">PostgreSQL</span><span class="tag">MariaDB</span><span class="tag">Git</span><span class="tag tag-a">GitHub Actions</span><span class="tag" data-i18n="tag.ai">AI-assisted development</span><span class="tag" data-i18n="tag.test">Functional testing</span></div>
       </div>
       <div class="sk-cat spot">
         <div class="sk-cat-nm" data-i18n="sk.lang">LANGUAGES</div>
@@ -251,12 +311,12 @@
   </div>
 </div>
 
-<div class="divA" aria-hidden="true"><span>════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════</span></div>
+<div class="wire" aria-hidden="true"><i></i></div>
 
 <!-- EDUCATION + CERTS -->
 <div id="education">
   <div class="wrap">
-    <div class="reveal"><div class="sec-head"><span data-i18n="sec.edu">EDUCATION.DAT</span></div></div>
+    <div class="reveal"><h2 class="sec-head"><span data-i18n="sec.edu">EDUCATION.DAT</span></h2></div>
     <div class="edu-grid">
       <div class="reveal edu-card spot">
         <div class="edu-ico">[DIR]</div>
@@ -278,7 +338,7 @@
 <!-- CONTACT -->
 <div id="contact">
   <div class="wrap">
-    <div class="reveal"><div class="sec-head"><span data-i18n="sec.contact">CONTACT.SH</span></div></div>
+    <div class="reveal"><h2 class="sec-head"><span data-i18n="sec.contact">CONTACT.SH</span></h2></div>
     <div class="contact-grid">
       <div class="reveal">
         <div class="cp-prompt">

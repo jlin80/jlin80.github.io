@@ -6,6 +6,14 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
 };
 
+/* Crossfade (or custom reveal) between two page states, when supported */
+function swap(fn, kind) {
+  if (reduceMotion || !document.startViewTransition) { fn(); return; }
+  const h = document.documentElement;
+  h.dataset.vt = kind;
+  document.startViewTransition(fn).finished.finally(() => { delete h.dataset.vt; });
+}
+
 /* ── I18N ─────────────────────────────────────────────── */
 const t = {
   en: {
@@ -13,20 +21,20 @@ const t = {
     'nav.skills': 'SKILLS', 'nav.edu': 'EDU', 'nav.contact': 'CONTACT',
     'boot.1': 'loading user profile', 'boot.2': 'mounting homelab cluster', 'boot.3': 'starting portfolio.service',
     'hero.scroll': '▼ SCROLL ▼',
-    'stat.nodes': 'node Proxmox<br>cluster', 'stat.agents': 'AI agents with<br>automated jobs',
+    'stat.nodes': 'Proxmox<br>cluster nodes', 'stat.agents': 'AI agent<br>profiles',
     'sec.about': 'ABOUT_ME.TXT', 'sec.exp': 'EXPERIENCE.LOG', 'sec.proj': 'PROJECTS.SH',
     'sec.skills': 'SKILLS.INI', 'sec.edu': 'EDUCATION.DAT', 'sec.contact': 'CONTACT.SH',
     'about.cmd': 'cat profile.txt',
     'about.p1': 'Network Operations Specialist supporting <span class="ha">Linux-based hosting, server and network infrastructure</span> in a managed services environment.',
     'about.p2': 'Daily work across <span class="ha">DNS</span>, <span class="ha">email delivery</span>, <span class="ha">server troubleshooting</span>, <span class="ha">backups</span>, virtualization and monitoring.',
     'about.p3': 'I also build and run my own infrastructure (<span class="hc">Proxmox, Docker, Kubernetes</span>) and ship full-stack products — heading toward <span class="hp">cloud infrastructure, infrastructure as code and platform engineering</span>.',
-    'badge.active': '● ACTIVE', 'badge.done': '✓ COMPLETED', 'badge.live': '● IN PRODUCTION', 'badge.pilot': '● PILOT READY',
+    'badge.active': '● ACTIVE', 'badge.done': '✓ COMPLETED', 'badge.live': '● IN PRODUCTION', 'badge.pilot': 'SUITE IN PILOT',
     'nk.title': 'NexKardex — Multi-tenant Business Workflow SaaS',
-    'nk.b1': 'Multi-tenant SaaS to create documents, run no-code calculations and connect them in one workflow: client → quote → public approval → project → work order → profitability reports.',
-    'nk.b2': 'Tenant isolation on every route (cross-company IDs behave as 404), owner/admin/editor/viewer roles and plan limits enforced in the backend; plans, prices and limits stored as data, not code.',
-    'nk.b3': 'Secure auth: Argon2id, rotating refresh tokens in HttpOnly cookies with CSRF, TOTP MFA, strict CSP/HSTS, rate limiting, idle-session timeout and signed idempotent billing webhooks (Paddle sandbox verified end to end).',
-    'nk.b4': 'Deterministic Decimal calculation engine without eval, PDF/Word export, CSV import, bilingual EN/ES app with 100% translated templates, light/dark themes and Lighthouse mobile 90+.',
-    'nk.b5': "Production on shared hosting (Passenger, cron, Cloudflare DNS, Let's Encrypt, SPF/DKIM/DMARC): daily backups with a proven real restore, deploys with automatic rollback, 5-minute internal and external monitoring and Discord alerting.",
+    'nk.b1': 'Create documents, run no-code calculations and carry them through one workflow, from client to profitability report.',
+    'nk.b2': 'Chatbot plans (Starter, Business, Pro) published with live Paddle checkout; web chat and a WhatsApp assistant answered by AI agents, with every web reply re-validated on the server.',
+    'nk.b3': 'Tenant isolation on every route, role and plan limits enforced in the backend, Argon2id, rotating HttpOnly refresh tokens with CSRF, strict CSP/HSTS, rate limiting and signed idempotent billing webhooks.',
+    'nk.b4': 'Deterministic Decimal calculation engine without eval, PDF/Word export, bilingual EN/ES, and an admin panel with two-step verification and an append-only audit log.',
+    'nk.b5': 'CI-gated deploys to production with rollback, daily backups with a tested real restore, internal and external monitoring every 5 minutes and Discord alerts.',
     'exp.1.title': 'Network Operations Specialist', 'exp.1.co': '@ RackNation — San José, Costa Rica',
     'exp.1.b1': 'Monitor Linux-based hosting, server and network infrastructure for a managed services provider, keeping customer environments and hosted services available.',
     'exp.1.b2': 'Troubleshoot production incidents across DNS, email delivery, connectivity, SSL/TLS and server-level issues using SSH, cPanel, BitNinja, Exim, Dovecot and Acronis.',
@@ -36,19 +44,18 @@ const t = {
     'exp.2.b1': 'Tier 1 technical support for Affirm: account access, payments, authentication and transaction issues, diagnosed across mobile and web with browser and device reproduction.',
     'exp.2.b2': 'Handled high volumes of concurrent interactions while keeping consistent Salesforce CRM documentation, follow-up and escalation quality.',
     'proj.cmd': 'cat README.md',
-    'proj2.title': 'TapGoCR — SaaS NFC & QR Platform',
-    'proj2.b1': 'Multi-tenant SaaS in production connecting NFC and QR tags to dynamic business landing pages, customer-managed links and usage analytics.',
-    'proj2.b2': 'Internal API that lets a team of AI agents (management, sales, operations, web studio) run lead follow-up, quotes, orders and email triage — with scoped per-agent keys, rate limiting, idempotent task intake and an owner-approval gate on anything involving money, customers or publishing.',
-    'proj2.b3': 'Owner back office with batch-approval queue, quote-to-order tracking with required evidence at each stage, and agent health monitoring that alerts via Discord.',
-    'proj2.b4': 'Abuse protection with spam scoring and quarantine, Cloudflare Turnstile and a retention policy for stored emails.',
-    'proj2.b5': 'Rollback-safe queued deploys, schema migrations and automated backups with daily restore verification.',
-    'svc.tests': 'Automated test suite',
+    'proj2.title': 'TapGoCR — NFC & QR SaaS Platform',
+    'proj2.b1': 'Each physical plate stores a single URL; the business changes its menu, links, photos and colors without reprogramming anything.',
+    'proj2.b2': 'Loyalty module with stamp or points cards, coupons and referrals, plus scan and click analytics.',
+    'proj2.b3': 'Self-service sign-up, a client panel and a root console for orders, quotes, plans and domains; bilingual site and panels.',
+    'proj2.b4': 'Three AI agents (manager, operator, messenger) work through an internal API with one scoped key each; the owner approves what reaches customers, except server-filtered automatic notices and replies.',
+    'proj2.b5': 'Every push is audited, linted, type-checked and tested before deploy; daily backups with automated checks and Discord alerts.',
     'proj.title': 'Homelab — Infrastructure & Systems Lab', 'proj.type': 'SELF-HOSTED',
-    'hl.b1': '3-node Proxmox VE cluster on HP t610 thin clients and Debian Linux for hands-on virtualization, networking and storage.',
-    'hl.b2': 'LXC services: Pi-hole (DNS), Vaultwarden, Forgejo (git), MediaMTX (RTSP) and MariaDB.',
-    'hl.b3': 'Hermes: self-hosted multi-agent AI platform running 10 agents, each with its own automated jobs (NOC, monitoring, development, research, job search, trading analysis and more), orchestrated via Telegram.',
-    'hl.b4': 'ZFS pool + NFS backup target with automated nightly vzdump snapshots and retention policies.',
-    'hl.b5': 'Tailscale mesh with exit node for secure remote administration; GitHub Actions for deployment automation.',
+    'hl.b1': '2-node Proxmox VE 9 cluster on Debian running 8 LXC containers for networking, apps and AI workloads.',
+    'hl.b2': 'Core services: Pi-hole for network-wide DNS and DHCP, Vaultwarden behind Caddy, a single-node k3s and LubeLogger.',
+    'hl.b3': 'Self-hosted apps: AIKO Finance, StudioHQ (the private control center for my products) and the MediaCR site.',
+    'hl.b4': 'Hermes: multi-agent AI platform with 10 profiles running operations, support, finance and job-search routines, orchestrated via Telegram with human approval for sensitive actions.',
+    'hl.b5': 'Tailscale for remote administration with an exit node; Cloudflare Tunnel publishes only what must be public.',
     'sk.infra': 'LINUX_&_INFRASTRUCTURE', 'sk.net': 'NETWORKING_&_HOSTING', 'sk.store': 'STORAGE_&_BACKUP',
     'sk.cont': 'CONTAINERS_&_MONITORING', 'sk.dev': 'DEVELOPMENT_&_AUTOMATION', 'sk.lang': 'LANGUAGES',
     'tag.backup': 'Backup & recovery', 'tag.ai': 'AI-assisted development', 'tag.test': 'Functional testing',
@@ -57,6 +64,27 @@ const t = {
     'cert.1': 'Web Development', 'cert.2': 'Network Defense', 'cert.3': 'Introduction to Networks',
     'contact.cmd': './reach_out.sh', 'contact.line1': '// All systems nominal. Ready for connection.',
     'contact.cta': '[ SEND_EMAIL ]', 'contact.loc': 'LOCATION', 'foot': 'OPEN TO OPPORTUNITIES',
+    'hero.proj': 'View projects',
+    'hero.contact': 'Get in touch',
+    'ses.cluster': 'cluster homelab · 2 nodes · quorate',
+    'ses.ct': '8 containers running',
+    'ses.agents': '10 agent profiles online',
+    'ses.note': '# snapshot: December 2026',
+    'stat.ct': 'LXC containers<br>running',
+    'stat.saas': 'SaaS products<br>in production',
+    'topo.core': 'network + apps',
+    'topo.ai': 'AI workloads',
+    'topo.agents': '10 agent profiles',
+    'nkf.1': 'client',
+    'nkf.2': 'quote',
+    'nkf.3': 'approval',
+    'nkf.4': 'project',
+    'nkf.5': 'work order',
+    'nkf.6': 'profit',
+    'tgf.1': 'NFC / QR tap',
+    'tgf.2': 'dynamic URL',
+    'tgf.3': 'business page',
+    'tgf.4': 'analytics',
     'typer': ['Network Operations Specialist', 'Linux & Networking', 'Hosting & Infrastructure Support', 'Homelab & Automation'],
   },
   es: {
@@ -64,20 +92,20 @@ const t = {
     'nav.skills': 'HABIL.', 'nav.edu': 'EDU', 'nav.contact': 'CONTACTO',
     'boot.1': 'cargando perfil de usuario', 'boot.2': 'montando clúster homelab', 'boot.3': 'iniciando portfolio.service',
     'hero.scroll': '▼ SCROLL ▼',
-    'stat.nodes': 'nodos en clúster<br>Proxmox', 'stat.agents': 'agentes IA con<br>tareas automatizadas',
+    'stat.nodes': 'nodos en clúster<br>Proxmox', 'stat.agents': 'perfiles de<br>agentes IA',
     'sec.about': 'SOBRE_MI.TXT', 'sec.exp': 'EXPERIENCIA.LOG', 'sec.proj': 'PROYECTOS.SH',
     'sec.skills': 'HABILIDADES.INI', 'sec.edu': 'EDUCACION.DAT', 'sec.contact': 'CONTACTO.SH',
     'about.cmd': 'cat perfil.txt',
     'about.p1': 'Especialista en operaciones de red que da soporte a <span class="ha">infraestructura de hosting, servidores y redes basada en Linux</span> en un entorno de servicios administrados.',
     'about.p2': 'Trabajo diario en <span class="ha">DNS</span>, <span class="ha">entrega de correo</span>, <span class="ha">diagnóstico de servidores</span>, <span class="ha">backups</span>, virtualización y monitoreo.',
     'about.p3': 'También construyo y opero mi propia infraestructura (<span class="hc">Proxmox, Docker, Kubernetes</span>) y lanzo productos full-stack — rumbo a <span class="hp">infraestructura cloud, infraestructura como código e ingeniería de plataformas</span>.',
-    'badge.active': '● ACTIVO', 'badge.done': '✓ COMPLETADO', 'badge.live': '● EN PRODUCCIÓN', 'badge.pilot': '● LISTO PARA PILOTOS',
+    'badge.active': '● ACTIVO', 'badge.done': '✓ COMPLETADO', 'badge.live': '● EN PRODUCCIÓN', 'badge.pilot': 'SUITE EN PILOTO',
     'nk.title': 'NexKardex — SaaS multiempresa de flujo de trabajo empresarial',
-    'nk.b1': 'SaaS multiempresa para crear documentos, hacer cálculos sin código y conectarlos en un solo flujo: cliente → cotización → aprobación pública → proyecto → orden de trabajo → reportes de rentabilidad.',
-    'nk.b2': 'Aislamiento entre empresas en cada ruta (un ID ajeno se comporta como 404), roles owner/admin/editor/viewer y límites de plan aplicados en el backend; planes, precios y límites son datos, no código.',
-    'nk.b3': 'Autenticación segura: Argon2id, refresh con rotación en cookies HttpOnly con CSRF, MFA TOTP, CSP/HSTS estrictos, rate limiting, cierre por inactividad y webhooks de facturación firmados e idempotentes (Paddle sandbox verificado de punta a punta).',
-    'nk.b4': 'Motor de cálculo determinista con Decimal y sin eval, exportación a PDF/Word, importación CSV, app bilingüe EN/ES con plantillas 100 % traducidas, modo claro/oscuro y Lighthouse móvil 90+.',
-    'nk.b5': 'Producción en hosting compartido (Passenger, cron, DNS en Cloudflare, Let\'s Encrypt, SPF/DKIM/DMARC): backups diarios con restauración real probada, despliegues con rollback automático, monitoreo interno y externo cada 5 min y alertas por Discord.',
+    'nk.b1': 'Crea documentos, hace cálculos sin código y los lleva por un solo flujo, desde el cliente hasta el reporte de rentabilidad.',
+    'nk.b2': 'Planes de Chatbot (Starter, Business, Pro) publicados con checkout real en Paddle; chat web y asistente de WhatsApp atendidos por agentes IA, con cada respuesta web revalidada en el servidor.',
+    'nk.b3': 'Aislamiento entre empresas en cada ruta, roles y límites de plan aplicados en el backend, Argon2id, refresh con rotación en cookie HttpOnly con CSRF, CSP/HSTS estrictos, rate limiting y webhooks de cobro firmados e idempotentes.',
+    'nk.b4': 'Motor de cálculo determinista con Decimal y sin eval, exportación a PDF/Word, bilingüe EN/ES y panel de administración con verificación en dos pasos y auditoría de solo anexar.',
+    'nk.b5': 'Despliegue a producción condicionado a CI y con rollback, backups diarios con restauración real probada, monitoreo interno y externo cada 5 min y alertas por Discord.',
     'exp.1.title': 'Especialista en Operaciones de Red', 'exp.1.co': '@ RackNation — San José, Costa Rica',
     'exp.1.b1': 'Monitoreo de infraestructura de hosting, servidores y red basada en Linux para un proveedor de servicios administrados, manteniendo disponibles los entornos y servicios de los clientes.',
     'exp.1.b2': 'Diagnóstico de incidentes en producción de DNS, entrega de correo, conectividad, SSL/TLS y servidores con SSH, cPanel, BitNinja, Exim, Dovecot y Acronis.',
@@ -88,18 +116,17 @@ const t = {
     'exp.2.b2': 'Gestión de altos volúmenes de interacciones simultáneas con documentación consistente en Salesforce CRM, seguimiento y calidad de escalamiento.',
     'proj.cmd': 'cat README.md',
     'proj2.title': 'TapGoCR — Plataforma SaaS NFC y QR',
-    'proj2.b1': 'SaaS multi-tenant en producción que conecta etiquetas NFC y QR con páginas de aterrizaje dinámicas, enlaces administrados por el cliente y analítica de uso.',
-    'proj2.b2': 'API interna que permite a un equipo de agentes IA (gestión, ventas, operaciones, estudio web) manejar seguimiento de leads, cotizaciones, pedidos y triage de correo — con llaves por agente, rate limiting, ingreso idempotente y aprobación del dueño para todo lo que involucre dinero, clientes o publicación.',
-    'proj2.b3': 'Back office del dueño con cola de aprobación por lotes, seguimiento de cotización a pedido con evidencia obligatoria en cada etapa y monitoreo de salud de agentes con alertas por Discord.',
-    'proj2.b4': 'Protección contra abuso con detección de spam y cuarentena, Cloudflare Turnstile y política de retención de correos.',
-    'proj2.b5': 'Despliegues en cola con rollback seguro, migraciones de esquema y backups automáticos con verificación diaria de restauración.',
-    'svc.tests': 'Suite de tests automatizados',
+    'proj2.b1': 'Cada placa física guarda una sola URL; el negocio cambia su menú, enlaces, fotos y colores sin reprogramar nada.',
+    'proj2.b2': 'Módulo de fidelización con tarjetas de sellos o puntos, cupones y referidos, además de analítica de escaneos y clics.',
+    'proj2.b3': 'Registro autoservicio, panel del cliente y consola root para pedidos, cotizaciones, planes y dominios; sitio y paneles bilingües.',
+    'proj2.b4': 'Tres agentes IA (gestor, operador, mensajero) trabajan por una API interna con una llave limitada cada uno; el dueño aprueba lo que llega al cliente, salvo avisos y respuestas automáticas filtradas por el servidor.',
+    'proj2.b5': 'Cada push pasa auditoría, lint, tipos y pruebas antes de desplegar; backups diarios con verificación automática y alertas por Discord.',
     'proj.title': 'Homelab — Laboratorio de Infraestructura y Sistemas', 'proj.type': 'AUTO-ALOJADO',
-    'hl.b1': 'Clúster Proxmox VE de 3 nodos sobre thin clients HP t610 y Debian Linux para práctica real de virtualización, redes y almacenamiento.',
-    'hl.b2': 'Servicios LXC: Pi-hole (DNS), Vaultwarden, Forgejo (git), MediaMTX (RTSP) y MariaDB.',
-    'hl.b3': 'Hermes: plataforma de IA multi-agente auto-alojada con 10 agentes, cada uno con sus propias tareas automatizadas (NOC, monitoreo, desarrollo, investigación, búsqueda de empleo, análisis de trading y más), orquestada vía Telegram.',
-    'hl.b4': 'Pool ZFS + destino de backup NFS con snapshots vzdump nocturnos automáticos y políticas de retención.',
-    'hl.b5': 'Malla Tailscale con exit node para administración remota segura; GitHub Actions para automatizar despliegues.',
+    'hl.b1': 'Clúster Proxmox VE 9 de 2 nodos sobre Debian con 8 contenedores LXC para red, aplicaciones y cargas de IA.',
+    'hl.b2': 'Servicios base: Pi-hole como DNS y DHCP de toda la red, Vaultwarden detrás de Caddy, k3s de un nodo y LubeLogger.',
+    'hl.b3': 'Aplicaciones auto-alojadas: AIKO Finance, StudioHQ (el centro de control privado de mis productos) y el sitio de MediaCR.',
+    'hl.b4': 'Hermes: plataforma de IA multi-agente con 10 perfiles que ejecutan rutinas de operaciones, soporte, finanzas y búsqueda de empleo, orquestada vía Telegram y con aprobación humana para acciones sensibles.',
+    'hl.b5': 'Tailscale para administración remota con exit node; Cloudflare Tunnel publica solo lo que debe ser público.',
     'sk.infra': 'LINUX_E_INFRAESTRUCTURA', 'sk.net': 'REDES_Y_HOSTING', 'sk.store': 'ALMACENAMIENTO_Y_BACKUP',
     'sk.cont': 'CONTENEDORES_Y_MONITOREO', 'sk.dev': 'DESARROLLO_Y_AUTOMATIZACIÓN', 'sk.lang': 'IDIOMAS',
     'tag.backup': 'Backup y recuperación', 'tag.ai': 'Desarrollo asistido por IA', 'tag.test': 'Pruebas funcionales',
@@ -108,6 +135,27 @@ const t = {
     'cert.1': 'Desarrollo Web', 'cert.2': 'Defensa de Redes', 'cert.3': 'Introducción a Redes',
     'contact.cmd': './contactar.sh', 'contact.line1': '// Todos los sistemas nominales. Listo para conectar.',
     'contact.cta': '[ ENVIAR_CORREO ]', 'contact.loc': 'UBICACIÓN', 'foot': 'DISPONIBLE PARA NUEVAS OPORTUNIDADES',
+    'hero.proj': 'Ver proyectos',
+    'hero.contact': 'Contactarme',
+    'ses.cluster': 'clúster homelab · 2 nodos · con quorum',
+    'ses.ct': '8 contenedores activos',
+    'ses.agents': '10 perfiles de agentes en línea',
+    'ses.note': '# foto al: diciembre 2026',
+    'stat.ct': 'contenedores<br>LXC activos',
+    'stat.saas': 'productos SaaS<br>en producción',
+    'topo.core': 'red + aplicaciones',
+    'topo.ai': 'cargas de IA',
+    'topo.agents': '10 perfiles de agentes',
+    'nkf.1': 'cliente',
+    'nkf.2': 'cotización',
+    'nkf.3': 'aprobación',
+    'nkf.4': 'proyecto',
+    'nkf.5': 'orden',
+    'nkf.6': 'rentabilidad',
+    'tgf.1': 'toque NFC / QR',
+    'tgf.2': 'URL dinámica',
+    'tgf.3': 'página del negocio',
+    'tgf.4': 'analítica',
     'typer': ['Especialista en Operaciones de Red', 'Linux y Redes', 'Soporte de Hosting e Infraestructura', 'Homelab y Automatización'],
   },
 };
@@ -135,7 +183,7 @@ if (!t[currentLang]) currentLang = 'en';
   apply(currentLang);
   btn.addEventListener('click', () => {
     const next = currentLang === 'en' ? 'es' : 'en';
-    apply(next);
+    swap(() => apply(next), 'lang');
     store.set('lang', next);
   });
 })();
@@ -147,20 +195,24 @@ if (!t[currentLang]) currentLang = 'en';
   apply(store.get('theme', 'dark'));
   btn.addEventListener('click', () => {
     const next = h.dataset.theme === 'light' ? 'dark' : 'light';
-    apply(next); store.set('theme', next);
+    const r = btn.getBoundingClientRect();
+    h.style.setProperty('--vx', r.left + r.width / 2 + 'px');
+    h.style.setProperty('--vy', r.top + r.height / 2 + 'px');
+    swap(() => apply(next), 'theme'); store.set('theme', next);
   });
 })();
 
 /* ── HAMBURGER ────────────────────────────────────────── */
 (function hamburger() {
   const btn = document.getElementById('nav-hamburger'), links = document.getElementById('nav-links');
-  btn.addEventListener('click', () => {
-    const open = links.classList.toggle('open');
+  const set = open => {
+    links.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
     btn.textContent = open ? '✕ CLOSE' : '☰ MENU';
-  });
-  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    links.classList.remove('open'); btn.textContent = '☰ MENU';
-  }));
+  };
+  btn.addEventListener('click', () => set(!links.classList.contains('open')));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 })();
 
 /* ── CLOCK ────────────────────────────────────────────── */
@@ -222,13 +274,13 @@ if (!t[currentLang]) currentLang = 'en';
     const glyphs = '01#$%&@*+=<>/\\░▒▓';
     const start = performance.now() + 500, dur = 1100;
     name.classList.add('scrambling');
-    name.textContent = ' '.repeat(final.length);
+    name.textContent = final.replace(/\S/g, ' ');
     (function step(now) {
       const p = Math.min(Math.max((now - start) / dur, 0), 1);
       const reveal = Math.floor(p * final.length);
       let s = '';
       for (let i = 0; i < final.length; i++)
-        s += final[i] === ' ' ? ' ' : (now < start ? ' ' : i < reveal ? final[i] : glyphs[(Math.random() * glyphs.length) | 0]);
+        s += /\s/.test(final[i]) ? final[i] : (now < start ? ' ' : i < reveal ? final[i] : glyphs[(Math.random() * glyphs.length) | 0]);
       name.textContent = s;
       if (p < 1) requestAnimationFrame(step);
       else { name.textContent = final; name.classList.remove('scrambling'); }
@@ -326,5 +378,63 @@ if (!t[currentLang]) currentLang = 'en';
       setTimeout(() => h.classList.remove('glitching'), 400);
     }
     setTimeout(trigger, 6000 + Math.random() * 8000);
+  })();
+})();
+
+/* ── NAV INDICATOR (slides to the active section) ─────── */
+(function navIndicator() {
+  const ul = document.getElementById('nav-links'), ind = document.getElementById('nav-ind');
+  const move = () => {
+    const a = ul.querySelector('a.active');
+    if (!a) { ind.style.opacity = 0; return; }
+    ind.style.opacity = 1;
+    ind.style.transform = `translateX(${a.parentElement.offsetLeft}px) scaleX(${a.offsetWidth})`;
+  };
+  new MutationObserver(move).observe(ul, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true, characterData: true });
+  window.addEventListener('resize', move);
+  if (document.fonts) document.fonts.ready.then(move);
+  move();
+})();
+
+/* ── TIMELINE FILL (follows the scroll) ───────────────── */
+(function timelineFill() {
+  const fill = document.getElementById('tl-fill');
+  if (!fill) return;
+  const line = fill.parentElement;
+  const update = () => {
+    const r = line.getBoundingClientRect();
+    const p = reduceMotion ? 1 : Math.min(Math.max((window.innerHeight * .7 - r.top) / r.height, 0), 1);
+    fill.style.transform = `scaleY(${p})`;
+  };
+  window.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+
+/* ── LOOPING DIAGRAMS (only run while on screen) ──────── */
+(function live() {
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));
+  document.querySelectorAll('[data-live], .wire').forEach(el => io.observe(el));
+})();
+
+/* ── HERO SESSION (types each command, then its output) ─ */
+(function session() {
+  const box = document.getElementById('session');
+  if (!box || reduceMotion) return;
+  const rows = [...box.children];
+  rows.forEach(r => r.classList.add('pending'));
+  let n = 0;
+  (function next() {
+    const row = rows[n++];
+    if (!row) return;
+    row.classList.remove('pending');
+    const cmd = row.dataset.cmd;
+    if (!cmd) { setTimeout(next, 260); return; }
+    let c = 0;
+    row.textContent = '';
+    (function type() {
+      row.textContent = cmd.slice(0, ++c);
+      if (c < cmd.length) setTimeout(type, 45); else setTimeout(next, 220);
+    })();
   })();
 })();
